@@ -7,8 +7,30 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
-    @Test void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+    @Test void javaVersion() {
+        ProcessHandler ph = new ProcessHandler();
+        String[] javaVersion = ph.getJavaVersion();
+        for (String line : javaVersion) {
+            System.out.println(line);
+        }
+        assertNotNull(javaVersion, "java version command printed something");
+    }
+    @Test void dir() {
+        App.createFolder(App.dataDir); // Ensure the folder exists before testing
+        ProcessHandler ph = new ProcessHandler();
+        String[] dir = ph.getFolderListing(App.dataDir, false);
+        for (String line : dir) {
+            System.out.println(line);
+        }
+        assertNotNull(dir, "java version command printed something");
+    }
+    @Test void detailedDir() {
+        App.createFolder(App.dataDir); // Ensure the folder exists before testing
+        ProcessHandler ph = new ProcessHandler();
+        String[] dir = ph.getFolderListing(App.dataDir, true);
+        for (String line : dir) {
+            System.out.println(line);
+        }
+        assertNotNull(dir, "java version command printed something");
     }
 }

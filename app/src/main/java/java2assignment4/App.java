@@ -3,15 +3,32 @@
  */
 package java2assignment4;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
+    static String dataDir = "testdata";
+
+    public static void createFolder(String folderName) {
+        try {
+            Files.createDirectories(Path.of(folderName));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
         ProcessHandler ph = new ProcessHandler();
-        ph.getFolderListing("TestFolder", true);
+        createFolder(dataDir);
+        String[] dir = ph.getFolderListing(dataDir, false);
+        for (String line : dir) {
+            System.out.println(line);
+        }
+        String[] detailedDir = ph.getFolderListing(dataDir, true);
+        for (String line : detailedDir) {
+            System.out.println(line);
+        }
         String[] javaVersion = ph.getJavaVersion();
         for (String line : javaVersion) {
             System.out.println(line);
